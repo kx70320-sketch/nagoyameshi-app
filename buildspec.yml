@@ -37,7 +37,7 @@ phases:
       # ECSデプロイ用のイメージ定義ファイルを生成
       # CodePipelineのDeployステージで使用される
       - echo "[POST_BUILD] Writing imagedefinitions.json for ECS Deploy..."
-      - "echo '[{\"name\":\"nagoyameshi-app\",\"imageUri\":\"${REPOSITORY_URI}:latest\"}]' > imagedefinitions.json"
+      - printf '[{"name":"nagoyameshi-app","imageUri":"%s"}]' $REPOSITORY_URI:latest > imagedefinitions.json
 artifacts:
   files:
     - imagedefinitions.json
