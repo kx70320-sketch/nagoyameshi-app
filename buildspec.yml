@@ -35,7 +35,7 @@ phases:
           --launch-type FARGATE \
           --task-definition ${MIGRATION_TASK_DEFINITION} \
           --network-configuration "awsvpcConfiguration={subnets=[${SUBNET_ID_1},${SUBNET_ID_2}],securityGroups=[${SECURITY_GROUP_ID}],assignPublicIp=DISABLED}" \
-          --overrides '{"containerOverrides":[{"name":"Nagoyameshi-dev-app","command":["sh","-c","php artisan migrate --force && php artisan init:db"]}]}' \
+          --overrides '{"containerOverrides":[{"name":"nagoyameshi-app","command":["sh","-c","php artisan migrate --force && php artisan init:db"]}]}' \
           --region ap-northeast-1
       # ECSデプロイ用のイメージ定義ファイルを生成
       # CodePipelineのDeployステージで使用される
