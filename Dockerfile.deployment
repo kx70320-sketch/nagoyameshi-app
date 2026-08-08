@@ -12,6 +12,10 @@ RUN apt-get update && apt-get install -y \
 # Apacheのmod_rewrite有効化
 RUN a2enmod rewrite
 
+# Node.jsを入れてアセットをビルドする準備
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs
+
 # Composerのインストール
 COPY --from=public.ecr.aws/docker/library/composer:latest /usr/bin/composer /usr/bin/composer
 
@@ -28,12 +32,14 @@ RUN composer install --no-dev --optimize-autoloader \
     && php artisan config:clear \
     && php artisan cache:clear \
     && php artisan view:clear \
-    && php artisan storage:link
+    && php artisan storage:link \
+    && npm install \
+    && npm run build
 
-# Apache用にDocumentRootをpublicに変更
+# Apache用になどDocumentRootをpublicに変更
 RUN sed -i 's|/var/www/html|/var/www/html/laravel-nagoyameshi/public|g' /etc/apache2/sites-available/000-default.conf
 
-# パーミッション修正（正しいパスに変更）
+# パーミッション修正
 RUN chown -R www-data:www-data storage bootstrap/cache
 
 # ポート公開
