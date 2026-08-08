@@ -38,3 +38,6 @@ phases:
       # CodePipelineのDeployステージで使用される
       - echo "[POST_BUILD] Writing imagedefinitions.json for ECS Deploy..."
       - "echo '[{\"name\":\"nagoyameshi-app\",\"imageUri\":\"${REPOSITORY_URI}:latest\"}]' > imagedefinitions.json"
+artifacts:
+  files:
+    - imagedefinitions.json
