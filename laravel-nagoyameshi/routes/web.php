@@ -80,6 +80,7 @@ Route::group(['prefix' => 'admin', 'as' => 'admin.', 'middleware' => 'auth:admin
 
     Route::resource('terms', Admin\TermController::class)->only(['index', 'edit', 'update']);
 });
+// 認証やミドルウェアを一切通さない一番安全なヘルスチェック
 Route::get('/health', function () {
-    return 'OK';
+    return response('OK', 200);
 });
